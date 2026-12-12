@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Typography ─────────────────────────────────────────── */
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", "Vazirmatn", Georgia, serif;
+
+  /* ─── Warm neutral palette ───────────────────────────────── */
+  --color-ivory: #faf7f1;        /* primary background */
+  --color-cream: #f4efe6;        /* alternate background */
+  --color-sand: #eae2d4;         /* secondary surface */
+  --color-line: #e2d9c9;         /* subtle borders / dividers */
+  --color-charcoal: #1b1815;     /* primary text */
+  --color-ink: #4a433d;          /* secondary text */
+  --color-muted: #8b8078;        /* tertiary text */
+  --color-brown: #8a6d4b;        /* muted brown accent */
+  --color-champagne: #b08d57;    /* refined metallic accent */
+  --color-espresso: #171310;     /* dark surfaces (hero / footer) */
+  --color-espresso-soft: #241e18;
+
+  /* ─── Aurora (subtle, warm — adapted from hover.dev) ─────── */
+  --color-aurora-1: #d8c19c;     /* champagne sand */
+  --color-aurora-2: #b4906b;     /* camel */
+  --color-aurora-3: #8a6d4b;     /* muted brown */
+  --color-aurora-4: #e7dcc8;     /* light ivory sand */
+
+  /* ─── Motion ─────────────────────────────────────────────── */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Editorial film grain — one fixed, static layer over the whole page.
+   Barely perceptible (3.5%) but it removes the flat "AI template" look
+   and gives warm surfaces a printed-paper quality. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-brown);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--color-brown);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Quiet, luxury scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sand);
+  border: 3px solid var(--color-ivory);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-line);
+}
+
+/* Persian text must never be letter-spaced (breaks glyph joining) */
+.fa-track-safe {
+  letter-spacing: 0 !important;
+}
+
+/* ─── Utilities ────────────────────────────────────────────── */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility hairline-t {
+  border-top: 1px solid var(--color-line);
+}
+
+@utility hairline-b {
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Elegant thin link underline on hover (RTL-safe) */
+@utility link-lux {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: inline-end;
+    transition: transform 0.45s var(--ease-luxury);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: inline-start;
+  }
+}
+
+/* Premium fill-on-hover button: a dark panel rises from the bottom
+   edge behind the label (pure transform — RTL-safe, GPU-cheap) */
+@utility btn-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-espresso);
+    transform: translateY(101%);
+    transition: transform 0.55s var(--ease-luxury);
+  }
+  &:hover::before {
+    transform: translateY(0);
+  }
+  &:hover {
+    border-color: var(--color-espresso);
+  }
+}
+
+/* Editorial image treatment: slow zoom + a whisper of dark veil that
+   lifts on hover — the "second life" every premium product image has */
+@utility img-lux {
+  transition: transform 1.4s var(--ease-luxury);
+}
+.group:hover .img-lux {
+  transform: scale(1.05);
+}
+
+@utility img-veil {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-espresso);
+    opacity: 0.07;
+    transition: opacity 0.8s var(--ease-luxury);
+    pointer-events: none;
+  }
+}
+.group:hover .img-veil::after {
+  opacity: 0;
+}
+
+/* Frosted glass surface (header, floating UI) */
+@utility glass {
+  background: color-mix(in srgb, var(--color-ivory) 78%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* Slow marquee — decorative brand strip (LTR track, RTL-safe content) */
+@keyframes mv-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: mv-marquee 48s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Aurora hero mask v2 — blends the campaign photo into the dark canvas
+   with a single elliptical gradient tuned so alpha reaches zero just
+   inside the frame (top/bottom melt fully, sides stay softly present).
+   One layer — no mask-composite (uneven Chromium support). */
+.hero-photo-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 62.5% 53.5% at 50% 47%,
+    #000 40%,
+    rgba(0, 0, 0, 0.8) 58%,
+    rgba(0, 0, 0, 0.45) 74%,
+    transparent 88%
+  );
+  mask-image: radial-gradient(
+    ellipse 62.5% 53.5% at 50% 47%,
+    #000 40%,
+    rgba(0, 0, 0, 0.8) 58%,
+    rgba(0, 0, 0, 0.45) 74%,
+    transparent 88%
+  );
+}
+
+/* Editorial overlay scrim */
+.scrim-b {
+  background: linear-gradient(
+    to top,
+    rgba(23, 19, 16, 0.62) 0%,
+    rgba(23, 19, 16, 0.22) 42%,
+    transparent 70%
+  );
+}
+
+/* Number inputs / steppers — remove native controls */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
