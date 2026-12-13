@@ -36,7 +36,7 @@ export default async function ProductPage({ params }: Props) {
       {/* breadcrumb */}
       <nav
         aria-label="مسیر صفحه"
-        className="mx-auto max-w-[1440px] px-5 lg:px-12 pt-6 text-[0.78rem] text-muted"
+        className="mv-shell pt-6 text-[0.78rem] text-muted"
       >
         <ol className="flex flex-wrap items-center gap-2">
           <li>
@@ -56,20 +56,16 @@ export default async function ProductPage({ params }: Props) {
         </ol>
       </nav>
 
-      <section className="mx-auto max-w-[1440px] px-5 lg:px-12 py-8 lg:py-12">
-        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-16 items-start">
-          <Reveal>
-            <ProductGallery images={product.images} name={product.name} />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <ProductPurchase product={product} />
-          </Reveal>
+      <section className="mv-shell py-7 lg:py-12">
+        <div className="grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-7 lg:gap-16 items-start">
+          <ProductGallery images={product.images} name={product.name} />
+          <ProductPurchase product={product} />
         </div>
       </section>
 
       {/* collections this piece belongs to */}
       {product.collections.length > 0 && (
-        <section className="mx-auto max-w-[1440px] px-5 lg:px-12 pb-14">
+        <section className="mv-shell pb-14">
           <div className="flex flex-wrap items-center gap-3 text-[0.8rem]">
             <span className="text-muted">کالکشن:</span>
             {product.collections.map((c) => (
@@ -87,14 +83,14 @@ export default async function ProductPage({ params }: Props) {
 
       {/* related */}
       {related.length > 0 && (
-        <section className="mx-auto max-w-[1440px] px-5 lg:px-12 pb-20 lg:pb-28">
+        <section className="mv-shell pb-20 lg:pb-28">
           <Reveal className="mb-8">
             <span className="text-[0.72rem] text-brown">پیشنهاد آتلیه</span>
             <h2 className="mt-2.5 text-[1.3rem] md:text-[1.6rem] font-bold">
               قطعات هم‌لحن
             </h2>
           </Reveal>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-5 gap-y-10 lg:gap-x-7">
+          <div className="mv-shop-grid">
             {related.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}

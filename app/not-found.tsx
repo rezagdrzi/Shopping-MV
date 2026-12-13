@@ -2,11 +2,9 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-28 lg:py-36 text-center">
-      <span className="font-serif text-[0.75rem] text-brown fa-track-safe" style={{ letterSpacing: "0.3em" }}>
-        404
-      </span>
-      <h1 className="mt-4 text-[1.6rem] md:text-[2.1rem] font-bold">
+    <section className="mv-shell py-24 lg:py-32 text-center">
+      <span className="mv-index text-brown" dir="ltr">404 / MAISON VÉRA</span>
+      <h1 className="mv-page-title mt-4">
         این صفحه در آتلیه پیدا نشد
       </h1>
       <p className="mt-4 text-[0.9rem] text-ink leading-8 max-w-[46ch] mx-auto">

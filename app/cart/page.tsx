@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo, PhotoMark } from "@/components/Photo";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { toman, faDigits, fa } from "@/lib/format";
@@ -18,8 +18,9 @@ export default function CartPage() {
 
   if (cartDetailed.length === 0) {
     return (
-      <section className="mx-auto max-w-[1440px] px-5 lg:px-12 py-24 lg:py-32 text-center">
-        <h1 className="text-[1.5rem] md:text-[2rem] font-bold">سبد خرید شما خالی است</h1>
+      <section className="mv-shell py-20 lg:py-28 text-center">
+        <p className="mv-kicker">سبد خرید</p>
+        <h1 className="mv-page-title">سبد خرید شما خالی است</h1>
         <p className="mt-4 text-[0.9rem] text-ink leading-8 max-w-[48ch] mx-auto">
           هنوز چیزی انتخاب نکرده‌اید. کالکشن زمستان ماژن ورا را ببینید؛
           قطعاتی که فصل‌ها با شما می‌مانند.
@@ -40,9 +41,10 @@ export default function CartPage() {
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - cartSubtotal);
 
   return (
-    <section className="mx-auto max-w-[1440px] px-5 lg:px-12 py-12 lg:py-16">
-      <Reveal>
-        <h1 className="text-[1.6rem] md:text-[2.1rem] font-bold">سبد خرید</h1>
+    <section className="mv-shell py-8 lg:py-14">
+      <Reveal className="mv-page-head">
+        <p className="mv-kicker">انتخاب‌های شما</p>
+        <h1 className="mv-page-title">سبد خرید</h1>
         <p className="mt-2 text-[0.82rem] text-muted">
           {fa(cartCount)} قطعه در سبد شما
         </p>
@@ -55,9 +57,11 @@ export default function CartPage() {
             <li key={`${line.slug}__${line.size}__${line.color}`} className="flex gap-4 md:gap-6 py-6">
               <Link
                 href={`/product/${line.slug}`}
-                className="relative w-[104px] md:w-[130px] shrink-0 aspect-[3/4] overflow-hidden bg-sand img-veil"
+                aria-label={line.product.name}
+                className="mv-photo w-[72px] min-[400px]:w-[104px] md:w-[130px] shrink-0 aspect-[4/5] self-start"
               >
-                <Image
+                <PhotoMark />
+                <Photo
                   src={line.product.images[0]}
                   alt={line.product.name}
                   fill
@@ -88,7 +92,7 @@ export default function CartPage() {
                   </button>
                 </div>
 
-                <div className="mt-auto pt-4 flex items-center justify-between gap-3">
+                <div className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center border border-line">
                     <button
                       onClick={() => setQty(line.slug, line.size, line.color, line.qty - 1)}
@@ -100,8 +104,9 @@ export default function CartPage() {
                     <span className="w-8 text-center text-[0.84rem]">{faDigits(line.qty)}</span>
                     <button
                       onClick={() => setQty(line.slug, line.size, line.color, line.qty + 1)}
+                      disabled={line.qty >= 9}
                       aria-label="افزایش تعداد"
-                      className="p-2.5 hover:text-brown transition-colors"
+                      className="mv-icon"
                     >
                       <IconPlus size={14} />
                     </button>

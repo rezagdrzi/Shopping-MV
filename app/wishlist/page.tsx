@@ -16,10 +16,10 @@ export default function WishlistPage() {
     .filter((p) => Boolean(p));
 
   return (
-    <section className="mx-auto max-w-[1440px] px-5 lg:px-12 py-12 lg:py-16">
-      <Reveal>
-        <span className="text-[0.72rem] text-brown">انتخاب‌های شما</span>
-        <h1 className="mt-3 text-[1.6rem] md:text-[2.1rem] font-bold">علاقه‌مندی‌ها</h1>
+    <section className="mv-shell py-8 lg:py-14">
+      <Reveal className="mv-page-head">
+        <p className="mv-kicker">انتخاب‌های شما</p>
+        <h1 className="mv-page-title">علاقه‌مندی‌ها</h1>
         {saved.length > 0 && (
           <p className="mt-2 text-[0.82rem] text-muted">
             قطعاتی که برای بعد ذخیره کرده‌اید
@@ -41,7 +41,7 @@ export default function WishlistPage() {
           </Link>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10 lg:gap-x-7">
+        <div className="mt-10 mv-shop-grid mv-shop-grid--wide">
           {saved.map((p) => (
             <ProductCard key={p!.slug} product={p!} />
           ))}

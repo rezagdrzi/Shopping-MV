@@ -15,6 +15,11 @@ export default function SearchPage() {
     inputRef.current?.focus();
   }, []);
 
+  const clear = () => {
+    setQuery("");
+    inputRef.current?.focus();
+  };
+
   const results = useMemo(() => {
     const q = query.trim();
     if (!q) return products;
@@ -24,12 +29,12 @@ export default function SearchPage() {
   }, [query]);
 
   return (
-    <section className="mx-auto max-w-[1440px] px-5 lg:px-12 py-12 lg:py-16">
-      <Reveal>
-        <span className="text-[0.72rem] text-brown">جست‌وجو</span>
-        <h1 className="mt-3 text-[1.6rem] md:text-[2.1rem] font-bold">دنبال چه چیزی هستید؟</h1>
+    <section className="mv-shell py-8 lg:py-14">
+      <Reveal className="mv-page-head">
+        <p className="mv-kicker">جست‌وجو</p>
+        <h1 className="mv-page-title">دنبال چه چیزی هستید؟</h1>
 
-        <div className="mt-8 flex items-center gap-3 max-w-xl border-b border-charcoal/40 pb-3 focus-within:border-brown transition-colors">
+        <div role="search" className="mt-6 flex items-center gap-3 max-w-xl border-b border-charcoal/40 focus-within:border-brown transition-colors">
           <IconSearch size={19} className="text-muted shrink-0" />
           <input
             ref={inputRef}
@@ -38,34 +43,35 @@ export default function SearchPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="نام محصول، دسته یا توضیح…"
             aria-label="جست‌وجوی محصولات"
-            className="flex-1 bg-transparent outline-none text-[0.95rem] placeholder:text-muted"
+            className="min-w-0 min-h-12 flex-1 bg-transparent text-base placeholder:text-muted"
           />
           {query && (
             <button
-              onClick={() => setQuery("")}
+              type="button"
+              onClick={clear}
               aria-label="پاک کردن جست‌وجو"
-              className="p-1 text-muted hover:text-brown"
+              className="mv-icon text-muted"
             >
               <IconClose size={16} />
             </button>
           )}
         </div>
 
-        <p className="mt-4 text-[0.8rem] text-muted">
+        <p className="mt-4 text-sm text-muted" role="status">
           {fa(results.length)} محصول یافت شد
         </p>
       </Reveal>
 
       <div className="mt-10">
         {results.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-10 lg:gap-x-7">
+          <div className="mv-shop-grid mv-shop-grid--wide">
             {results.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}
           </div>
         ) : (
           <div className="py-20 text-center border border-line bg-cream">
-            <p className="text-[0.95rem] text-ink">
+            <p className="text-[0.95rem] text-ink [overflow-wrap:anywhere]">
               چیزی برای «{query}» پیدا نشد.
             </p>
             <p className="mt-3 text-[0.82rem] text-muted">

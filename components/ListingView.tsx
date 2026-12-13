@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { Dialog } from "./Dialog";
 import {
   COLOR_FILTERS,
   PRICE_RANGES,
@@ -156,7 +156,7 @@ export function ListingView({ base, gender, types, showGenderFilter = false }: L
   );
 
   return (
-    <div className="grid lg:grid-cols-[240px_1fr] gap-10">
+    <div className="grid lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] gap-6 lg:gap-10">
       {/* sidebar (desktop) */}
       <aside className="hidden lg:block">
         <div className="sticky top-28">{filterPanel}</div>
@@ -164,14 +164,18 @@ export function ListingView({ base, gender, types, showGenderFilter = false }: L
 
       <div>
         {/* toolbar */}
-        <div className="flex items-center justify-between mb-7 pb-4 hairline-b">
-          <p className="text-[0.82rem] text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 hairline-b">
+          <p className="text-sm text-muted" role="status">
             {fa(filtered.length)} محصول
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
             <button
-              onClick={() => setMobileOpen(true)}
-              className="lg:hidden text-[0.82rem] text-charcoal border border-line rounded-full px-4 py-2 hover:border-charcoal/50 transition-colors"
+              type="button"
+              onClick={(event) => { event.currentTarget.focus(); setMobileOpen(true); }}
+              aria-controls="listing-filters"
+              aria-expanded={mobileOpen}
+              aria-haspopup="dialog"
+              className="lg:hidden min-h-11 text-sm text-charcoal border border-line px-3 hover:border-charcoal transition-colors"
             >
               فیلترها {activeCount > 0 && `(${fa(activeCount)})`}
             </button>
@@ -181,7 +185,7 @@ export function ListingView({ base, gender, types, showGenderFilter = false }: L
                 <select
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortKey)}
-                  className="appearance-none bg-transparent text-charcoal ps-3.5 pe-8 py-2 rounded-full border border-line focus:outline-none focus:border-brown/60 cursor-pointer transition-colors"
+                  className="appearance-none min-h-11 bg-transparent text-charcoal ps-3.5 pe-8 py-2 border border-line cursor-pointer transition-colors"
                   aria-label="مرتب‌سازی محصولات"
                 >
                   {SORT_OPTIONS.map((o) => (
@@ -201,9 +205,9 @@ export function ListingView({ base, gender, types, showGenderFilter = false }: L
 
         {/* grid */}
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-5 gap-y-10 lg:gap-x-7">
-            {filtered.map((p, i) => (
-              <ProductCard key={p.slug} product={p} priority={i < 4} />
+          <div className="mv-shop-grid mv-shop-grid--wide">
+            {filtered.map((p) => (
+              <ProductCard key={p.slug} product={p} />
             ))}
           </div>
         ) : (
@@ -219,46 +223,12 @@ export function ListingView({ base, gender, types, showGenderFilter = false }: L
         )}
       </div>
 
-      {/* mobile filter drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              className="fixed inset-0 z-50 bg-espresso/45 lg:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileOpen(false)}
-            />
-            <motion.aside
-              className="fixed inset-y-0 start-0 z-50 w-[310px] bg-ivory p-6 overflow-y-auto lg:hidden"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              aria-label="فیلترها"
-            >
-              <div className="flex items-center justify-between mb-7">
-                <h2 className="text-[0.95rem] font-semibold">فیلترها</h2>
-                <button
-                  onClick={() => setMobileOpen(false)}
-                  aria-label="بستن فیلترها"
-                  className="p-1.5 hover:text-brown"
-                >
-                  <IconClose size={20} />
-                </button>
-              </div>
-              {filterPanel}
-              <button
-                onClick={() => setMobileOpen(false)}
-                className="mt-9 w-full bg-charcoal text-ivory py-3.5 text-[0.85rem] btn-fill"
-              >
-                نمایش {fa(filtered.length)} محصول
-              </button>
-            </motion.aside>
-          </>
-        )}
-      </AnimatePresence>
+      <Dialog id="listing-filters" open={mobileOpen} onClose={() => setMobileOpen(false)} label="فیلترها" side mobileOnly>
+        {mobileOpen && filterPanel}
+        <button type="button" onClick={() => setMobileOpen(false)} className="mv-button mv-button--ink mt-8 w-full">
+          نمایش {fa(filtered.length)} محصول
+        </button>
+      </Dialog>
     </div>
   );
 }
@@ -285,7 +255,7 @@ function Chip({
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`px-4 py-1.5 text-[0.78rem] rounded-full border transition-all duration-300 ${
+      className={`min-h-9 px-3.5 py-1.5 text-[0.78rem] border transition-colors duration-200 ${
         active
           ? "bg-charcoal text-ivory border-charcoal"
           : "bg-transparent text-ink border-line hover:border-charcoal/50 hover:text-charcoal"

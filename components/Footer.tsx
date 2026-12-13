@@ -24,19 +24,11 @@ export function Footer() {
 
   return (
     <footer className="bg-espresso text-ivory">
-      <div className="mx-auto max-w-[1440px] px-5 lg:px-12 pt-16 lg:pt-20 pb-8">
-        {/* brand line */}
-        <div className="pb-10 lg:pb-14 border-b border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="mv-shell pt-12 lg:pt-16 pb-8">
+        <div className="pb-8 lg:pb-12 border-b border-white/20 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <span
-              className="font-serif text-[1.7rem] md:text-[2.1rem] leading-none text-ivory fa-track-safe"
-              style={{ letterSpacing: "0.24em" }}
-            >
-              MAISON&nbsp;VÉRA
-            </span>
-            <p className="mt-3 text-[0.78rem] text-ivory/50">
-              خانه مد معاصر — زمستان ۱۴۰۴
-            </p>
+            <Link href="/" dir="ltr" lang="en" className="font-serif text-[clamp(2rem,6vw,5.5rem)] leading-tight text-ivory">MAISON VÉRA</Link>
+            <p className="mt-3 text-sm text-ivory/75">خانه مد معاصر — زمستان ۱۴۰۴</p>
           </div>
           <div className="flex items-center gap-3">
             <a
@@ -60,9 +52,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr] pt-12 lg:pt-14">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr] pt-10 lg:pt-14">
           {/* brand */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className="text-[0.8rem] font-semibold text-ivory/90 mb-5">
               ماژن ورا
             </h2>
@@ -112,7 +104,7 @@ export function Footer() {
           </nav>
 
           {/* newsletter */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className="text-[0.8rem] font-semibold text-ivory/90 mb-5">
               خبرنامه ماژن ورا
             </h2>
@@ -154,12 +146,7 @@ export function Footer() {
 
         <div className="border-t border-white/10 mt-14 pt-6 flex flex-col md:flex-row items-center justify-between gap-3 text-[0.75rem] text-ivory/40">
           <p>© ۱۴۰۴ ماژن ورا — تمامی حقوق محفوظ است.</p>
-          <p
-            className="font-serif fa-track-safe text-ivory/55"
-            style={{ letterSpacing: "0.2em" }}
-          >
-            MAISON&nbsp;VÉRA
-          </p>
+          <p className="mv-index text-ivory/75" dir="ltr" lang="en">MAISON VÉRA / ÉDITION 01</p>
         </div>
       </div>
     </footer>

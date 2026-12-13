@@ -54,4 +54,4 @@ public/images/           # Static imagery (products, editorial, carousel)
 - The product catalog is defined in `lib/products.ts` (no backend; products, collections and imagery are local).
 - Cart and wishlist are client-side and persisted per visitor in `localStorage`.
 - `next.config.ts` sets `output: "standalone"`. In addition to `npm start`, a standalone server can be produced: copy `.next/static` to `.next/standalone/.next/static` and `public` to `.next/standalone/public`, then run `node .next/standalone/server.js` (standard Next.js standalone deployment).
-- Photography lives under `public/images/products`, `public/images/editorial` and `public/images/carousel` and is referenced from `lib/products.ts` and the UI components.
+- Original photography is referenced under `public/images/products`, `public/images/editorial` and `public/images/carousel`. In a checkout without photography the storefront uses typographic plates rather than issuing requests for files that are not present. `next.config.ts` detects available assets at startup/build; restart dev or rebuild if files are added. See [DESIGN.md](DESIGN.md) for the editorial direction and QA checklist.
